@@ -25,9 +25,11 @@ struct CameraView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         .task {
+            StickerLibrary.copyToMessages()
             await camera.start()
             await library.start()
         }
+        .sheet(item: $camera.dog) { DogSpottedCard(dog: $0) }
     }
 
     private var viewfinder: some View {
@@ -75,7 +77,7 @@ struct CameraView: View {
 
     private var photoButton: some View {
         NavigationLink {
-            PhotosView(library: library)
+            CollectionView(library: library)
                 .grows(from: "photos", in: animation)
         } label: {
             Circle()

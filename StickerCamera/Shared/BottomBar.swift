@@ -8,19 +8,17 @@
 import SwiftUI
 
 /// A black screen with a big round button at the bottom left that closes it.
-struct BottomBar: ViewModifier {
+struct BottomBar<Extra: View>: ViewModifier {
     let icon: String
     let label: String
-    let title: String?
+    /// Anything else to show in the bar, next to the round button.
+    let extra: Extra
     @Environment(\.dismiss) private var dismiss
 
     func body(content: Content) -> some View {
         content
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                ZStack {
-                    if let title {
-                        Text(title).font(.title3.weight(.heavy))
-                    }
+                HStack(spacing: 16) {
                     Button {
                         dismiss()
                     } label: {
@@ -31,8 +29,9 @@ struct BottomBar: ViewModifier {
                             .overlay { Circle().stroke(.white.opacity(0.15)) }
                     }
                     .accessibilityLabel(label)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    extra
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .foregroundStyle(.white)
                 .padding(.horizontal, 31)
                 .padding(.vertical, 20)
@@ -45,7 +44,7 @@ struct BottomBar: ViewModifier {
 }
 
 extension View {
-    func bottomBar(icon: String, label: String, title: String?) -> some View {
-        modifier(BottomBar(icon: icon, label: label, title: title))
+    func bottomBar(icon: String, label: String, @ViewBuilder extra: () -> some View = { EmptyView() }) -> some View {
+        modifier(BottomBar(icon: icon, label: label, extra: extra()))
     }
 }

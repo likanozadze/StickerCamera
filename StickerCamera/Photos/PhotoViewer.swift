@@ -33,6 +33,6 @@ struct PhotoViewer: View {
         .scrollPosition(id: $current)
         .scrollTargetBehavior(.paging)
         .scrollIndicators(.hidden)
-        .bottomBar(icon: "chevron.left", label: "Back", title: nil)
+        .bottomBar(icon: "chevron.left", label: "Back")
     }
 }

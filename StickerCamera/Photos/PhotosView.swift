@@ -29,7 +29,6 @@ struct PhotosView: View {
             .scrollIndicators(.hidden)
         }
         .overlay { emptyMessage }
-        .bottomBar(icon: "xmark", label: "Close", title: "All photos")
     }
 
     private func rowView(_ row: PhotoLibrary.Row, width: CGFloat) -> some View {

@@ -13,6 +13,8 @@ import SwiftUI
 @Observable
 class Camera: NSObject, AVCapturePhotoCaptureDelegate {
     var message: String?
+    /// Set when the photo you just took has a dog in it.
+    var dog: Dog?
 
     let session = AVCaptureSession()
     private let output = AVCapturePhotoOutput()
@@ -85,6 +87,14 @@ class Camera: NSObject, AVCapturePhotoCaptureDelegate {
         } completionHandler: { saved, _ in
             DispatchQueue.main.async {
                 self.message = saved ? nil : "Couldn't save the photo. Allow Photos access in Settings."
+            }
+        }
+
+        // Looking for a dog takes a moment, so keep it off the main thread.
+        DispatchQueue.global(qos: .userInitiated).async {
+            let dog = DogSpotter.findDog(in: data)
+            DispatchQueue.main.async {
+                if self.dog == nil { self.dog = dog }
             }
         }
     }
