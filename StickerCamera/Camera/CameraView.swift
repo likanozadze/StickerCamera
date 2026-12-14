@@ -1,0 +1,114 @@
+//
+//  CameraView.swift
+//  StickerCamera
+//
+//  Created by Lika Nozadze on 14/12/2026.
+//
+
+import SwiftUI
+
+struct CameraView: View {
+    @State private var camera = Camera()
+    @State private var library = PhotoLibrary()
+    @State private var shots = 0
+    @Namespace private var animation
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 39) {
+                viewfinder
+                controls
+            }
+            .padding(.horizontal, 31)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background { LinearGradient.cameraBody.ignoresSafeArea() }
+            .toolbar(.hidden, for: .navigationBar)
+        }
+        .task {
+            await camera.start()
+            await library.start()
+        }
+    }
+
+    private var viewfinder: some View {
+        CameraPreview(session: camera.session)
+            .aspectRatio(3 / 4, contentMode: .fit)
+            .background(.black)
+            .overlay { GridLines().stroke(.white.opacity(0.45), lineWidth: 1) }
+            .overlay {
+                if let message = camera.message {
+                    Text(message)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.white)
+                        .padding()
+                }
+            }
+            .clipShape(.rect(cornerRadius: 12))
+            .recessed(in: .rect(cornerRadius: 13), rim: 1)
+    }
+
+    private var controls: some View {
+        HStack {
+            photoButton
+            Spacer()
+            shutterButton
+            Spacer()
+            ZoomRoller(levels: camera.zoomLevels) { camera.setZoom($0) }
+        }
+    }
+
+    private var shutterButton: some View {
+        Button {
+            camera.takePhoto()
+            shots += 1
+        } label: {
+            ZStack {
+                Capsule().frame(width: 50, height: 4.5)
+                Capsule().frame(width: 4.5, height: 50)
+            }
+            .foregroundStyle(Color.numbers)
+        }
+        .buttonStyle(ShutterStyle())
+        .accessibilityLabel("Take photo")
+        .sensoryFeedback(.impact(weight: .heavy), trigger: shots)
+    }
+
+    private var photoButton: some View {
+        NavigationLink {
+            PhotosView(library: library)
+                .grows(from: "photos", in: animation)
+        } label: {
+            Circle()
+                .fill(Color(0x3A1020))
+                .frame(width: 63, height: 63)
+                .overlay {
+                    if let photo = library.photos.last {
+                        PhotoImage(photo: photo, maxSize: 250).scaledToFill()
+                    }
+                }
+                .clipShape(.circle)
+                .growSource("photos", in: animation)
+                .recessed(in: .circle, rim: 4.5)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Photos")
+    }
+}
+
+/// The rule-of-thirds lines.
+struct GridLines: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            for third in [1.0 / 3, 2.0 / 3] {
+                path.move(to: CGPoint(x: rect.width * third, y: 0))
+                path.addLine(to: CGPoint(x: rect.width * third, y: rect.height))
+                path.move(to: CGPoint(x: 0, y: rect.height * third))
+                path.addLine(to: CGPoint(x: rect.width, y: rect.height * third))
+            }
+        }
+    }
+}
+
+#Preview {
+    CameraView()
+}

@@ -11,7 +11,7 @@ import SwiftUI
 struct StickerCameraApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            CameraView()
         }
     }
 }
