@@ -7,11 +7,11 @@
 
 import SwiftUI
 
-/// Keeps your stickers in the app's own folder on the iPhone.
+
 enum StickerLibrary {
     private static let folder = URL.documentsDirectory.appending(path: "Stickers")
 
-    /// Where a sticker is saved. It's a PNG, which keeps the see-through background.
+
     static func file(for sticker: Sticker) -> URL {
         folder.appending(path: "\(sticker.id).png")
     }
@@ -22,7 +22,6 @@ enum StickerLibrary {
         copyToMessages()
     }
 
-    /// Gives Messages a smaller copy of every sticker it doesn't have yet.
     static func copyToMessages() {
         guard let messagesFolder = MessagesFolder.url else { return }
         DispatchQueue.global(qos: .utility).async {
@@ -36,8 +35,7 @@ enum StickerLibrary {
         }
     }
 
-    /// Messages only accepts stickers from 300 to 618 pixels wide, and up to 500 KB.
-    /// This tries the biggest size first, and goes smaller until the file fits.
+
     private static func smallPNG(of image: UIImage) -> Data? {
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
@@ -58,7 +56,7 @@ enum StickerLibrary {
         return nil
     }
 
-    /// All the saved stickers, newest first.
+
     static func load() -> [Sticker] {
         let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.creationDateKey])) ?? []
 

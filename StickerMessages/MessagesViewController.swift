@@ -8,7 +8,6 @@
 import Messages
 import UIKit
 
-/// Shows your stickers inside Messages. Tap one to send it, or drag it onto a message.
 class MessagesViewController: MSMessagesAppViewController, MSStickerBrowserViewDataSource {
     private let browser = MSStickerBrowserView(frame: .zero, stickerSize: .regular)
     private let emptyLabel = UILabel()
@@ -29,13 +28,13 @@ class MessagesViewController: MSMessagesAppViewController, MSStickerBrowserViewD
         }
     }
 
-    /// Outside Messages, such as in the emoji keyboard, there is no conversation, so load the stickers here too.
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         loadStickers()
     }
 
-    /// Messages calls this each time you open the stickers, so new ones appear.
+
     override func willBecomeActive(with conversation: MSConversation) {
         super.willBecomeActive(with: conversation)
         loadStickers()

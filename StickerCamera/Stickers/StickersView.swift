@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// All your stickers. Tap one to pick it, then share it.
+
 struct StickersView: View {
     @State private var stickers: [Sticker] = []
     @State private var selected: Sticker.ID?

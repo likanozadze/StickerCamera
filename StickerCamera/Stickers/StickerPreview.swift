@@ -7,10 +7,10 @@
 
 import SwiftUI
 
-/// Shows the new sticker, so you can save it or throw it away.
+
 struct StickerPreview: View {
     let sticker: Sticker
-    /// Closes the preview and goes back to the camera.
+
     let close: () -> Void
     @State private var couldNotSave = false
 

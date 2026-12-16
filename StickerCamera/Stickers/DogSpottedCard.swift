@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// Slides up after you take a photo of a dog.
+
 struct DogSpottedCard: View {
     let dog: Dog
     @Environment(\.dismiss) private var dismiss
@@ -56,7 +56,7 @@ struct DogSpottedCard: View {
 
     private func makeSticker() {
         isWorking = true
-        // Cutting out the dog takes a moment, so keep it off the main thread.
+
         DispatchQueue.global(qos: .userInitiated).async {
             let sticker = StickerMaker.makeSticker(from: dog)
             DispatchQueue.main.async {

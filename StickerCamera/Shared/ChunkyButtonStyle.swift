@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// A chunky button. It sinks while you press it, like the shutter.
+
 struct ChunkyButtonStyle: ButtonStyle {
     let face: Color
     let edge: Color

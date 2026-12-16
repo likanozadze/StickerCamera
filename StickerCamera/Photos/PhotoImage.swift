@@ -8,7 +8,7 @@
 import Photos
 import SwiftUI
 
-/// Shows one photo from the library, at about the size it needs.
+
 struct PhotoImage: View {
     let photo: PHAsset
     let maxSize: CGFloat
@@ -27,11 +27,11 @@ struct PhotoImage: View {
         }
     }
 
-    /// iOS often sends a blurry version first, then the sharp one.
+
     private func images() -> AsyncStream<UIImage> {
         AsyncStream { stream in
             let options = PHImageRequestOptions()
-            options.isNetworkAccessAllowed = true // Some photos may only be in iCloud.
+            options.isNetworkAccessAllowed = true 
             let request = PHImageManager.default().requestImage(
                 for: photo,
                 targetSize: CGSize(width: maxSize, height: maxSize),

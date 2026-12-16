@@ -8,7 +8,7 @@
 import Photos
 import SwiftUI
 
-/// One photo, full screen. Swipe sideways for the others.
+
 struct PhotoViewer: View {
     let photos: [PHAsset]
     @State private var current: String?

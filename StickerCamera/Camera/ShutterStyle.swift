@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// The big blue shutter. It sinks while you press it.
+
 struct ShutterStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         let pressed = configuration.isPressed

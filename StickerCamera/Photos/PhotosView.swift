@@ -8,7 +8,7 @@
 import Photos
 import SwiftUI
 
-/// Every photo on the iPhone. The newest ones are at the bottom.
+
 struct PhotosView: View {
     let library: PhotoLibrary
     @Namespace private var animation
@@ -33,7 +33,7 @@ struct PhotosView: View {
 
     private func rowView(_ row: PhotoLibrary.Row, width: CGFloat) -> some View {
         let gaps = gap * CGFloat(row.photos.count - 1)
-        // Choose the height that makes the row exactly as wide as the screen.
+      
         let height = min((width - gaps) / row.shape, 190)
 
         return HStack(spacing: gap) {

@@ -8,7 +8,7 @@
 import AVFoundation
 import SwiftUI
 
-/// Shows the live camera picture. SwiftUI has no camera view, so this wraps a UIKit one.
+
 struct CameraPreview: UIViewRepresentable {
     let session: AVCaptureSession
 

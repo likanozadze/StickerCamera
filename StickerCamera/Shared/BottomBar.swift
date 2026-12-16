@@ -7,11 +7,11 @@
 
 import SwiftUI
 
-/// A black screen with a big round button at the bottom left that closes it.
+
 struct BottomBar<Extra: View>: ViewModifier {
     let icon: String
     let label: String
-    /// Anything else to show in the bar, next to the round button.
+
     let extra: Extra
     @Environment(\.dismiss) private var dismiss
 

@@ -8,7 +8,7 @@
 import SwiftUI
 
 extension Color {
-    /// Makes a colour from a hex code, like the ones in Sketch: Color(0xDB8583)
+
     init(_ hex: UInt) {
         self.init(red: Double(hex >> 16 & 0xFF) / 255,
                   green: Double(hex >> 8 & 0xFF) / 255,
@@ -19,7 +19,7 @@ extension Color {
 }
 
 extension LinearGradient {
-    /// A gradient from top to bottom.
+
     init(_ stops: [Gradient.Stop]) {
         self.init(stops: stops, startPoint: .top, endPoint: .bottom)
     }
@@ -34,7 +34,7 @@ extension LinearGradient {
 }
 
 extension View {
-    /// Makes a control look set into the camera body: a dark rim with a light lower edge.
+
     func recessed(in shape: some Shape, rim: CGFloat) -> some View {
         padding(rim)
             .background(LinearGradient(colors: [Color(0x8A3F57), Color(0xB5626F)],

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// A little wheel of zoom numbers. Swipe it and it spins, then snaps to a number.
+
 struct ZoomRoller: View {
     let levels: [Double]
     let onChange: (Double) -> Void
@@ -15,13 +15,13 @@ struct ZoomRoller: View {
     private let rowHeight: CGFloat = 35
     private let size: CGFloat = 64
 
-    /// The row in the middle. The numbers repeat many times, so the wheel feels endless.
+
     @State private var row: Int?
 
     init(levels: [Double], onChange: @escaping (Double) -> Void) {
         self.levels = levels
         self.onChange = onChange
-        // Start on 1x, halfway down the list.
+
         _row = State(initialValue: levels.count * 100 + (levels.firstIndex(of: 1) ?? 0))
     }
 
@@ -34,7 +34,7 @@ struct ZoomRoller: View {
                     number(levels[row % levels.count])
                         .frame(width: size, height: rowHeight)
                         .visualEffect { content, proxy in
-                            // Tilt each number by its distance from the middle, like a real wheel.
+                           
                             let distance = proxy.frame(in: .scrollView).midY - 32
                             return content.rotation3DEffect(.degrees(-distance * 1.3), axis: (1, 0, 0))
                         }
@@ -88,7 +88,7 @@ struct ZoomRoller: View {
         ])
     }
 
-    /// Darkens the top and bottom so the wheel looks curved.
+
     private var shading: some View {
         LinearGradient([
             .init(color: Color(0x5E0A24).opacity(0.55), location: 0),

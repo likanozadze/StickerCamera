@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// Everything you've made: your photos and your stickers.
+
 struct CollectionView: View {
     enum Tab: String, CaseIterable {
         case photos = "Photos"

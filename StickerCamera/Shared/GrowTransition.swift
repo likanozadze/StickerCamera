@@ -8,7 +8,7 @@
 import SwiftUI
 
 extension View {
-    /// Opens a screen by growing it out of the thing you tapped. Before iOS 18 it slides in instead.
+
     @ViewBuilder
     func grows(from id: some Hashable, in animation: Namespace.ID) -> some View {
         if #available(iOS 18, *) {

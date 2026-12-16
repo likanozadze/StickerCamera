@@ -9,17 +9,17 @@
 import Photos
 import SwiftUI
 
-/// Runs the camera, takes photos and saves them.
+
 @Observable
 class Camera: NSObject, AVCapturePhotoCaptureDelegate {
     var message: String?
-    /// Set when the photo you just took has a dog in it.
+
     var dog: Dog?
 
     let session = AVCaptureSession()
     private let output = AVCapturePhotoOutput()
 
-    /// The back camera. On iPhones with several lenses, iOS switches between them as you zoom.
+
     private let device = AVCaptureDevice.default(.builtInTripleCamera, for: .video, position: .back)
         ?? AVCaptureDevice.default(.builtInDualWideCamera, for: .video, position: .back)
         ?? AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)

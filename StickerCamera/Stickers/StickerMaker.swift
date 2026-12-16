@@ -9,17 +9,17 @@ import CoreImage.CIFilterBuiltins
 import SwiftUI
 import Vision
 
-/// A dog cut out of a photo, with a white outline.
+
 struct Sticker: Identifiable {
     var id = UUID()
     let image: UIImage
 }
 
-/// Turns a dog into a sticker.
+
 enum StickerMaker {
-    /// Returns nil if Vision can't find the edges of the dog.
+
     static func makeSticker(from dog: Dog) -> Sticker? {
-        // Vision finds everything that stands out from the background, such as a dog and a person.
+        
         let handler = VNImageRequestHandler(cgImage: dog.photo)
         let request = VNGenerateForegroundInstanceMaskRequest()
         try? handler.perform([request])
@@ -33,8 +33,7 @@ enum StickerMaker {
         return addOutline(to: CIImage(cvPixelBuffer: cutout)).map { Sticker(image: $0) }
     }
 
-    /// Picks the subject that covers the most of the dog's box.
-    /// In the mask, every pixel has the number of its subject: 0 is background, then 1, 2, 3...
+
     private static func subject(in box: CGRect, of mask: CVPixelBuffer) -> Int? {
         CVPixelBufferLockBaseAddress(mask, .readOnly)
         defer { CVPixelBufferUnlockBaseAddress(mask, .readOnly) }
@@ -54,7 +53,7 @@ enum StickerMaker {
         return counts.max { $0.value < $1.value }?.key
     }
 
-    /// Grows the shape of the dog a little, paints that white, and puts the dog on top.
+
     private static func addOutline(to cutout: CIImage) -> UIImage? {
         let grow = CIFilter.morphologyMaximum()
         grow.inputImage = cutout
