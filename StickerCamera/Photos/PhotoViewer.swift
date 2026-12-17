@@ -5,23 +5,22 @@
 //  Created by Lika Nozadze on 14/12/2026.
 //
 
-import Photos
 import SwiftUI
 
 
 struct PhotoViewer: View {
-    let photos: [PHAsset]
+    let photos: [Photo]
     @State private var current: String?
 
-    init(photos: [PHAsset], start: PHAsset) {
+    init(photos: [Photo], start: Photo) {
         self.photos = photos
-        _current = State(initialValue: start.localIdentifier)
+        _current = State(initialValue: start.id)
     }
 
     var body: some View {
         ScrollView(.horizontal) {
             LazyHStack(spacing: 0) {
-                ForEach(photos, id: \.localIdentifier) { photo in
+                ForEach(photos) { photo in
                     PhotoImage(photo: photo, maxSize: 2400)
                         .scaledToFit()
                         .containerRelativeFrame([.horizontal, .vertical])

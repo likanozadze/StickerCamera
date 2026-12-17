@@ -63,6 +63,7 @@ struct StickersView: View {
                     ShareLink(item: image,
                               preview: SharePreview("Sticker", image: image)) {
                         Text("Share sticker")
+                    
                     }
             .buttonStyle(ChunkyButtonStyle.yellow)
             .padding(.horizontal, 31)

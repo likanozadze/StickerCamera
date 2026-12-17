@@ -15,6 +15,8 @@ class Camera: NSObject, AVCapturePhotoCaptureDelegate {
     var message: String?
 
     var dog: Dog?
+    
+    var savedCount = 0
 
     let session = AVCaptureSession()
     private let output = AVCapturePhotoOutput()
@@ -83,6 +85,8 @@ class Camera: NSObject, AVCapturePhotoCaptureDelegate {
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
         guard let data = photo.fileDataRepresentation() else { return }
         print("📸 Got a photo: \(data.count) bytes")
+                try? PhotoStore.save(data)
+                DispatchQueue.main.async { self.savedCount += 1 }
         
         PHPhotoLibrary.shared().performChanges {
             PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil)

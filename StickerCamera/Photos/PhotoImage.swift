@@ -5,12 +5,11 @@
 //  Created by Lika Nozadze on 14/12/2026.
 //
 
-import Photos
 import SwiftUI
 
 
 struct PhotoImage: View {
-    let photo: PHAsset
+    let photo: Photo
     let maxSize: CGFloat
     @State private var image: UIImage?
 
@@ -22,26 +21,16 @@ struct PhotoImage: View {
                 Color.clear
             }
         }
-        .task(id: photo.localIdentifier) {
-            for await image in images() { self.image = image }
-        }
-    }
-
-
-    private func images() -> AsyncStream<UIImage> {
-        AsyncStream { stream in
-            let options = PHImageRequestOptions()
-            options.isNetworkAccessAllowed = true 
-            let request = PHImageManager.default().requestImage(
-                for: photo,
-                targetSize: CGSize(width: maxSize, height: maxSize),
-                contentMode: .aspectFit,
-                options: options
-            ) { image, info in
-                if let image { stream.yield(image) }
-                if info?[PHImageResultIsDegradedKey] as? Bool != true { stream.finish() }
+        .task(id: photo.id) {
+                    let url = photo.url
+                    let size = maxSize
+                    DispatchQueue.global(qos: .userInitiated).async {
+                        let small = PhotoStore.thumbnail(of: url, maxSize: size)
+                        DispatchQueue.main.async {
+                            if let small { image = UIImage(cgImage: small) }
+                        }
+                    }
+                }
             }
-            stream.onTermination = { _ in PHImageManager.default().cancelImageRequest(request) }
-        }
-    }
+        
 }

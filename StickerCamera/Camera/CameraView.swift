@@ -25,11 +25,13 @@ struct CameraView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         .task {
-            StickerLibrary.copyToMessages()
-            await camera.start()
-            await library.start()
-        }
-        .sheet(item: $camera.dog) { DogSpottedCard(dog: $0) }
+                    StickerLibrary.copyToMessages()
+                    await camera.start()
+                    library.load()
+                }
+                .onChange(of: camera.savedCount) { library.load() }
+                .sheet(item: $camera.dog) { DogSpottedCard(dog: $0) }
+  
     }
 
     private var viewfinder: some View {
