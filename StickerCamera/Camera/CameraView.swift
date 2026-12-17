@@ -97,7 +97,7 @@ struct CameraView: View {
     }
 }
 
-/// The rule-of-thirds lines.
+
 struct GridLines: Shape {
     func path(in rect: CGRect) -> Path {
         Path { path in

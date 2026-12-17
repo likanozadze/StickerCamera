@@ -59,10 +59,11 @@ struct StickersView: View {
     @ViewBuilder
     private var shareButton: some View {
         if let sticker = stickers.first(where: { $0.id == selected }) {
-            ShareLink(item: StickerLibrary.file(for: sticker),
-                      preview: SharePreview("Sticker", image: Image(uiImage: sticker.image))) {
-                Text("Share sticker")
-            }
+                    let image = Image(uiImage: sticker.image)
+                    ShareLink(item: image,
+                              preview: SharePreview("Sticker", image: image)) {
+                        Text("Share sticker")
+                    }
             .buttonStyle(ChunkyButtonStyle.yellow)
             .padding(.horizontal, 31)
             .padding(.top, 12)

@@ -28,6 +28,8 @@ class PhotoLibrary: NSObject, PHPhotoLibraryChangeObserver {
     func start() async {
         let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
         isDenied = status == .denied || status == .restricted
+        print("🖼️ Photos:", isDenied ? "❌ denied" : "✅ allowed")
+
         guard !isDenied else { return }
         PHPhotoLibrary.shared().register(self)
         load()

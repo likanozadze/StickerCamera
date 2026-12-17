@@ -24,17 +24,15 @@ class Camera: NSObject, AVCapturePhotoCaptureDelegate {
         ?? AVCaptureDevice.default(.builtInDualWideCamera, for: .video, position: .back)
         ?? AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
 
-    /// With an ultra-wide lens, iOS counts zoom from that lens, so its "2" is our normal 1x.
     private var normalZoom: Double {
         device?.virtualDeviceSwitchOverVideoZoomFactors.first?.doubleValue ?? 1
     }
 
-    /// 0.5x needs an ultra-wide lens. (With no camera, as in the Simulator, show all three.)
+
     var zoomLevels: [Double] {
         device == nil || normalZoom > 1 ? [0.5, 1, 2] : [1, 2]
     }
 
-    /// Asks for permission, then connects the camera to the photo output.
     @MainActor
     func start() async {
         guard await AVCaptureDevice.requestAccess(for: .video) else {
@@ -52,16 +50,19 @@ class Camera: NSObject, AVCapturePhotoCaptureDelegate {
         session.sessionPreset = .photo
         session.addInput(input)
         session.addOutput(output)
-        output.connection(with: .video)?.videoRotationAngle = 90 // Portrait
+        output.connection(with: .video)?.videoRotationAngle = 90
         session.commitConfiguration()
         setZoom(1, smoothly: false)
 
-        // startRunning() is slow, so keep it off the main thread.
+     
         let session = session
-        DispatchQueue.global().async { session.startRunning() }
+        DispatchQueue.global().async { session.startRunning()
+            session.startRunning()
+            print("🎥 Camera running:", session.isRunning)
+        }
     }
 
-    /// Zooms to a level such as 0.5, 1 or 2.
+
     func setZoom(_ level: Double, smoothly: Bool = true) {
         guard let device, (try? device.lockForConfiguration()) != nil else { return }
         let factor = level * normalZoom
@@ -78,19 +79,21 @@ class Camera: NSObject, AVCapturePhotoCaptureDelegate {
         output.capturePhoto(with: AVCapturePhotoSettings(), delegate: self)
     }
 
-    /// iOS calls this when the photo is ready.
+   
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
         guard let data = photo.fileDataRepresentation() else { return }
-
+        print("📸 Got a photo: \(data.count) bytes")
+        
         PHPhotoLibrary.shared().performChanges {
             PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil)
         } completionHandler: { saved, _ in
+            print(saved ? "💾 Saved to Photos" : "❌ Not saved: \(String(describing: error))")
+            
             DispatchQueue.main.async {
                 self.message = saved ? nil : "Couldn't save the photo. Allow Photos access in Settings."
             }
         }
 
-        // Looking for a dog takes a moment, so keep it off the main thread.
         DispatchQueue.global(qos: .userInitiated).async {
             let dog = DogSpotter.findDog(in: data)
             DispatchQueue.main.async {
