@@ -101,7 +101,7 @@ class Camera: NSObject, AVCapturePhotoCaptureDelegate {
         DispatchQueue.global(qos: .userInitiated).async {
             let dog = DogSpotter.findDog(in: data)
             DispatchQueue.main.async {
-                if self.dog == nil { self.dog = dog }
+                self.dog = dog
             }
         }
     }

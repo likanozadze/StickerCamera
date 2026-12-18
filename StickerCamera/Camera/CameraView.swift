@@ -13,6 +13,7 @@ struct CameraView: View {
     @State private var library = PhotoLibrary()
     @State private var stickers: [Sticker] = []
     @State private var showsStickers = false
+    @State private var newSticker: Sticker?
     @State private var shots = 0
     @Namespace private var animation
     private let shutterTip = ShutterTip()
@@ -48,8 +49,8 @@ struct CameraView: View {
         }
         
         .onChange(of: camera.savedCount) { library.load() }
-        .sheet(item: $camera.dog, onDismiss: { stickers = StickerLibrary.load() }) {
-            DogSpottedCard(dog: $0)
+        .fullScreenCover(item: $newSticker, onDismiss: { stickers = StickerLibrary.load() }) { sticker in
+            StickerPreview(sticker: sticker) { newSticker = nil }
         }
         .sheet(isPresented: $showsStickers) {
             StickerSheet(stickers: stickers) { sticker in
@@ -74,6 +75,10 @@ struct CameraView: View {
                         .foregroundStyle(.white)
                         .padding()
                 }
+            }
+            .overlay(alignment: .bottom) {
+                MakeStickerButton(dog: $camera.dog) { newSticker = $0 }
+                    .padding(.bottom, 14)
             }
             .clipShape(.rect(cornerRadius: 12))
             .recessed(in: .rect(cornerRadius: 13), rim: 1)
