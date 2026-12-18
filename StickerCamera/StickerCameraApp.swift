@@ -6,9 +6,14 @@
 //
 
 import SwiftUI
+import TipKit
 
 @main
 struct StickerCameraApp: App {
+    init() {
+        try? Tips.configure()
+    }
+
     var body: some Scene {
         WindowGroup {
             CameraView()

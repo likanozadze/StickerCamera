@@ -7,12 +7,14 @@
 
 import Photos
 import SwiftUI
+import TipKit
 
 
 struct PhotosView: View {
     let library: PhotoLibrary
     @Namespace private var animation
     @State private var photoToDelete: Photo?
+    private let deleteTip = DeletePhotoTip()
 
     private let gap: CGFloat = 8
 
@@ -28,11 +30,17 @@ struct PhotosView: View {
             .defaultScrollAnchor(.bottom)
             .scrollIndicators(.hidden)
         }
+        .safeAreaInset(edge: .top) {
+            if !library.photos.isEmpty {
+                TipView(deleteTip).padding(.horizontal, 24).padding(.top, 8)
+            }
+        }
         .overlay { emptyMessage }
         .confirmationDialog("Delete this photo?", isPresented: Binding(get: { photoToDelete != nil }, set: { if !$0 { photoToDelete = nil } }), titleVisibility: .visible, presenting: photoToDelete) { photo in
             Button("Delete Photo", role: .destructive) {
                 PhotoStore.delete(photo)
                 library.load()
+                deleteTip.invalidate(reason: .actionPerformed)
             }
         } message: { _ in
             Text("Stickers made from it will stay.")

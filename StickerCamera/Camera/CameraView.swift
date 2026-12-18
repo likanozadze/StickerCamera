@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 struct CameraView: View {
     @State private var camera = Camera()
@@ -14,6 +15,8 @@ struct CameraView: View {
     @State private var showsStickers = false
     @State private var shots = 0
     @Namespace private var animation
+    private let shutterTip = ShutterTip()
+    private let trayTip = StickerTrayTip()
     
     var body: some View {
         NavigationStack {
@@ -23,10 +26,12 @@ struct CameraView: View {
                 if !stickers.isEmpty {
                     Button {
                         showsStickers = true
+                        trayTip.invalidate(reason: .actionPerformed)
                     } label: {
                         StickerTray(stickers: stickers)
                     }
                     .buttonStyle(.plain)
+                    .popoverTip(trayTip, arrowEdge: .bottom)
                 }
             }
             .padding(.horizontal, 31)
@@ -88,6 +93,7 @@ struct CameraView: View {
         Button {
             camera.takePhoto()
             shots += 1
+            ShutterTip.tookPhoto = true
         } label: {
             ZStack {
                 Capsule().frame(width: 50, height: 4.5)
@@ -98,6 +104,7 @@ struct CameraView: View {
         .buttonStyle(ShutterStyle())
         .accessibilityLabel("Take photo")
         .sensoryFeedback(.impact(weight: .heavy), trigger: shots)
+        .popoverTip(shutterTip, arrowEdge: .bottom)
     }
     
     private var photoButton: some View {
