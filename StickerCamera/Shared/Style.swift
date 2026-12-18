@@ -15,7 +15,6 @@ extension Color {
                   blue: Double(hex & 0xFF) / 255)
     }
 
-    static let numbers = Color(0xF4F1F2)
 }
 
 extension LinearGradient {
@@ -37,8 +36,8 @@ extension View {
 
     func recessed(in shape: some Shape, rim: CGFloat) -> some View {
         padding(rim)
-            .background(LinearGradient(colors: [Color(0x8A3F57), Color(0xB5626F)],
+            .background(LinearGradient(colors: [.socketTop, .socketBottom],
                                        startPoint: .top, endPoint: .bottom), in: shape)
-            .background(shape.fill(Color(0xFFAEA4)).offset(y: 3))
+            .background(shape.fill(.socketHighlight).offset(y: 3))
     }
 }

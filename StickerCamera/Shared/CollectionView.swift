@@ -36,9 +36,9 @@ struct CollectionView: View {
                 } label: {
                     Text(item.rawValue)
                         .fontWeight(.semibold)
-                        .foregroundStyle(item == tab ? Color(0x17161A) : Color(0xC9C5CE))
+                        .foregroundStyle(item == tab ? Color.textOnYellow : .secondaryText)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(item == tab ? Color(0xFFC93C) : .clear, in: .capsule)
+                        .background(item == tab ? Color.buttonYellow : .clear, in: .capsule)
                         .contentShape(.capsule)
                 }
                 .buttonStyle(.plain)
@@ -47,6 +47,6 @@ struct CollectionView: View {
         }
         .padding(4)
         .frame(height: 62)
-        .background(Color(0x1E1E1E), in: .capsule)
+        .background(.barBackground, in: .capsule)
     }
 }

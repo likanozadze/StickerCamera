@@ -41,7 +41,7 @@ struct PhotosView: View {
                         PhotoViewer(photos: library.photos, start: photo)
                             .grows(from: photo.id, in: animation)
                     } label: {
-                        Color(0x222026)
+                        Color.cardBackground
                             .frame(width: height * photo.shape, height: height)
                             .overlay { PhotoImage(photo: photo, maxSize: 500).scaledToFill() }
                             .clipShape(.rect(cornerRadius: 10))

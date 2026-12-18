@@ -88,7 +88,7 @@ struct CameraView: View {
                 Capsule().frame(width: 50, height: 4.5)
                 Capsule().frame(width: 4.5, height: 50)
             }
-            .foregroundStyle(Color.numbers)
+            .foregroundStyle(.numbers)
         }
         .buttonStyle(ShutterStyle())
         .accessibilityLabel("Take photo")
@@ -101,7 +101,7 @@ struct CameraView: View {
                 .grows(from: "photos", in: animation)
         } label: {
             Circle()
-                .fill(Color(0x3A1020))
+                .fill(.photoButtonEmpty)
                 .frame(width: 63, height: 63)
                 .overlay {
                     if let photo = library.photos.last {

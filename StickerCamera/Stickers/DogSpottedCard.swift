@@ -30,7 +30,7 @@ struct DogSpottedCard: View {
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(.white)
                     Text(message)
-                        .foregroundStyle(Color(0xC9C5CE))
+                        .foregroundStyle(.secondaryText)
                 }
                 Spacer()
             }
@@ -41,13 +41,13 @@ struct DogSpottedCard: View {
 
             Button("Just keep photo") { dismiss() }
                 .fontWeight(.semibold)
-                .foregroundStyle(Color(0xC9C5CE))
+                .foregroundStyle(.secondaryText)
         }
         .padding(.horizontal, 31)
         .padding(.top, 16)
         .presentationDetents([.height(320)])
         .presentationDragIndicator(.visible)
-        .presentationBackground(Color(0x222026))
+        .presentationBackground(.cardBackground)
         .preferredColorScheme(.dark)
         .fullScreenCover(item: $sticker) { sticker in
             StickerPreview(sticker: sticker) { dismiss() }

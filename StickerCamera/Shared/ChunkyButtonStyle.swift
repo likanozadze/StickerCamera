@@ -13,8 +13,8 @@ struct ChunkyButtonStyle: ButtonStyle {
     let edge: Color
     let text: Color
 
-    static let yellow = ChunkyButtonStyle(face: Color(0xFFC93C), edge: Color(0xC98A10), text: Color(0x17161A))
-    static let gray = ChunkyButtonStyle(face: Color(0x3B3841), edge: Color(0x0F0E11), text: .white)
+    static let yellow = ChunkyButtonStyle(face: .buttonYellow, edge: .buttonYellowEdge, text: .textOnYellow)
+    static let gray = ChunkyButtonStyle(face: .grayButton, edge: .grayButtonEdge, text: .white)
 
     func makeBody(configuration: Configuration) -> some View {
         let shape = RoundedRectangle(cornerRadius: 20)

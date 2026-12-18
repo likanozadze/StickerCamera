@@ -70,11 +70,11 @@ struct ZoomRoller: View {
                 Text("2").offset(x: 11, y: 9)
             }
             .font(.system(size: 18, weight: .semibold))
-            .foregroundStyle(Color.numbers)
+            .foregroundStyle(.numbers)
         } else {
             Text(level.formatted())
                 .font(.system(size: 27, weight: .semibold))
-                .foregroundStyle(Color.numbers)
+                .foregroundStyle(.numbers)
         }
     }
 

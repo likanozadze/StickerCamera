@@ -25,7 +25,7 @@ struct BottomBar<Extra: View>: ViewModifier {
                         Image(systemName: icon)
                             .font(.system(size: 24, weight: .heavy))
                             .frame(width: 62, height: 62)
-                            .background(Color(0x1E1E1E), in: .circle)
+                            .background(.barBackground, in: .circle)
                             .overlay { Circle().stroke(.white.opacity(0.15)) }
                     }
                     .accessibilityLabel(label)

@@ -18,7 +18,7 @@ struct StickerTray: View {
                     .scaledToFit()
                     .padding(4)
                     .frame(width: 48, height: 48)
-                    .background(Color(0xA5526A), in: .rect(cornerRadius: 10))
+                    .background(.stickerTile, in: .rect(cornerRadius: 10))
             
             }
             Spacer()
@@ -28,7 +28,7 @@ struct StickerTray: View {
         }
         .padding(10)
         .padding(.trailing, 8)
-        .background(Color(0x8A3F57), in: .rect(cornerRadius: 16))
+        .background(.stickerTray, in: .rect(cornerRadius: 16))
     }
 }
 
