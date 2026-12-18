@@ -9,6 +9,7 @@ import SwiftUI
 
 struct StickerSheet: View {
     let stickers: [Sticker]
+    let onDelete: (Sticker) -> Void
 
     private let columns = [GridItem(), GridItem(), GridItem()]
 
@@ -20,7 +21,7 @@ struct StickerSheet: View {
                 
                 LazyVGrid(columns: columns, spacing: 12) {
                     ForEach(stickers) { sticker in
-                        StickerShareTile(sticker: sticker)
+                        StickerShareTile(sticker: sticker) { onDelete(sticker) }
                     }
                 }
          

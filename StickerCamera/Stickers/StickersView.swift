@@ -18,7 +18,10 @@ struct StickersView: View {
                 ForEach(stickers) { sticker in
                     StickerShareTile(sticker: sticker,
                                      style: StickerTileStyle(color: .stickerTileGray,
-                                                             pressedColor: .stickerTile))
+                                                             pressedColor: .stickerTile)) {
+                        StickerLibrary.delete(sticker)
+                        stickers = StickerLibrary.load()
+                    }
                 }
             }
             .padding(.horizontal, 24)

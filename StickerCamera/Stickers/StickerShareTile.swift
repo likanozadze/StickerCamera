@@ -10,6 +10,8 @@ import SwiftUI
 struct StickerShareTile: View {
     let sticker: Sticker
     var style = StickerTileStyle()
+    var onDelete: (() -> Void)?
+    @State private var confirmsDelete = false
 
     var body: some View {
         let image = Image(uiImage: sticker.image)
@@ -25,5 +27,17 @@ struct StickerShareTile: View {
         }
         .buttonStyle(style)
         .accessibilityLabel("Sticker")
+        .contextMenu {
+            if onDelete != nil {
+                Button("Delete", systemImage: "trash", role: .destructive) {
+                    confirmsDelete = true
+                }
+            }
+        }
+        .confirmationDialog("Delete this sticker?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+            Button("Delete Sticker", role: .destructive) { onDelete?() }
+        } message: {
+            Text("It will also be removed from Messages.")
+        }
     }
 }

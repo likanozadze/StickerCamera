@@ -22,6 +22,13 @@ enum StickerLibrary {
         copyToMessages()
     }
 
+    static func delete(_ sticker: Sticker) {
+        try? FileManager.default.removeItem(at: file(for: sticker))
+        if let messagesFolder = MessagesFolder.url {
+            try? FileManager.default.removeItem(at: messagesFolder.appending(path: "\(sticker.id).png"))
+        }
+    }
+
     static func copyToMessages() {
         guard let messagesFolder = MessagesFolder.url else { return }
         DispatchQueue.global(qos: .utility).async {

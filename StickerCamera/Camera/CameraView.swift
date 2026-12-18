@@ -33,6 +33,7 @@ struct CameraView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background { LinearGradient.cameraBody.ignoresSafeArea() }
             .toolbar(.hidden, for: .navigationBar)
+            .onAppear { stickers = StickerLibrary.load() }
         }
         .task {
             StickerLibrary.copyToMessages()
@@ -43,14 +44,18 @@ struct CameraView: View {
         
         .onChange(of: camera.savedCount) { library.load() }
         .sheet(item: $camera.dog, onDismiss: { stickers = StickerLibrary.load() }) {
-                    DogSpottedCard(dog: $0)
-                }
+            DogSpottedCard(dog: $0)
+        }
         .sheet(isPresented: $showsStickers) {
-                    StickerSheet(stickers: stickers)
-                
-                }
+            StickerSheet(stickers: stickers) { sticker in
+                StickerLibrary.delete(sticker)
+                stickers = StickerLibrary.load()
+                if stickers.isEmpty { showsStickers = false }
+            }
+        }
         
     }
+
     
     private var viewfinder: some View {
         CameraPreview(session: camera.session)
