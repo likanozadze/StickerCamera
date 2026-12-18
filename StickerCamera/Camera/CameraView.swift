@@ -10,14 +10,24 @@ import SwiftUI
 struct CameraView: View {
     @State private var camera = Camera()
     @State private var library = PhotoLibrary()
+    @State private var stickers: [Sticker] = []
+    @State private var showsStickers = false
     @State private var shots = 0
     @Namespace private var animation
-
+    
     var body: some View {
         NavigationStack {
             VStack(spacing: 39) {
                 viewfinder
                 controls
+                if !stickers.isEmpty {
+                    Button {
+                        showsStickers = true
+                    } label: {
+                        StickerTray(stickers: stickers)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
             .padding(.horizontal, 31)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -25,15 +35,23 @@ struct CameraView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         .task {
-                    StickerLibrary.copyToMessages()
-                    await camera.start()
-                    library.load()
+            StickerLibrary.copyToMessages()
+            await camera.start()
+            library.load()
+            stickers = StickerLibrary.load()
+        }
+        
+        .onChange(of: camera.savedCount) { library.load() }
+        .sheet(item: $camera.dog, onDismiss: { stickers = StickerLibrary.load() }) {
+                    DogSpottedCard(dog: $0)
                 }
-                .onChange(of: camera.savedCount) { library.load() }
-                .sheet(item: $camera.dog) { DogSpottedCard(dog: $0) }
-  
+        .sheet(isPresented: $showsStickers) {
+                    StickerSheet(stickers: stickers)
+                
+                }
+        
     }
-
+    
     private var viewfinder: some View {
         CameraPreview(session: camera.session)
             .aspectRatio(3 / 4, contentMode: .fit)
@@ -50,7 +68,7 @@ struct CameraView: View {
             .clipShape(.rect(cornerRadius: 12))
             .recessed(in: .rect(cornerRadius: 13), rim: 1)
     }
-
+    
     private var controls: some View {
         HStack {
             photoButton
@@ -60,7 +78,7 @@ struct CameraView: View {
             ZoomRoller(levels: camera.zoomLevels) { camera.setZoom($0) }
         }
     }
-
+    
     private var shutterButton: some View {
         Button {
             camera.takePhoto()
@@ -76,7 +94,7 @@ struct CameraView: View {
         .accessibilityLabel("Take photo")
         .sensoryFeedback(.impact(weight: .heavy), trigger: shots)
     }
-
+    
     private var photoButton: some View {
         NavigationLink {
             CollectionView(library: library)
