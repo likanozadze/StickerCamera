@@ -12,6 +12,7 @@ import SwiftUI
 struct PhotosView: View {
     let library: PhotoLibrary
     @Namespace private var animation
+    @State private var photoToDelete: Photo?
 
     private let gap: CGFloat = 8
 
@@ -28,6 +29,14 @@ struct PhotosView: View {
             .scrollIndicators(.hidden)
         }
         .overlay { emptyMessage }
+        .confirmationDialog("Delete this photo?", isPresented: Binding(get: { photoToDelete != nil }, set: { if !$0 { photoToDelete = nil } }), titleVisibility: .visible, presenting: photoToDelete) { photo in
+            Button("Delete Photo", role: .destructive) {
+                PhotoStore.delete(photo)
+                library.load()
+            }
+        } message: { _ in
+            Text("Stickers made from it will stay.")
+        }
     }
 
     private func rowView(_ row: PhotoLibrary.Row, width: CGFloat) -> some View {
@@ -50,6 +59,11 @@ struct PhotosView: View {
                     .buttonStyle(.plain)
                     .growSource(photo.id, in: animation)
                     .accessibilityLabel("Photo")
+                    .contextMenu {
+                        Button("Delete", systemImage: "trash", role: .destructive) {
+                            photoToDelete = photo
+                        }
+                    }
                 }
             }
         }

@@ -24,6 +24,10 @@ enum PhotoStore {
         print("💾 Saved in app:", file.lastPathComponent)
     }
     
+    static func delete(_ photo: Photo) {
+        try? FileManager.default.removeItem(at: photo.url)
+    }
+
     static func thumbnail(of file: URL, maxSize: CGFloat) -> CGImage? {
         guard let source = CGImageSourceCreateWithURL(file as CFURL, nil) else { return nil }
         return CGImageSourceCreateThumbnailAtIndex(source, 0, [
